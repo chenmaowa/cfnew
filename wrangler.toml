@@ -1,0 +1,9 @@
+name = "26-11-30"
+main = "_worker.js"
+compatibility_date = "2026-01-20"
+keep_vars = true
+workers_dev = false
+
+[[kv_namespaces]]
+binding = "c"
+id = "1581ab8261f44828ac4647c1f4332d43"
