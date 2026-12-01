@@ -1,0 +1,31 @@
+name: CFnew Dry Run
+
+on:
+  push:
+    branches:
+      - draft/cloudflare-deploy
+    paths:
+      - "_worker.js"
+      - "wrangler.toml"
+      - ".github/workflows/dry-run.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Wrangler dry run
+        run: npx --yes wrangler@4 deploy --dry-run
