@@ -28,4 +28,4 @@ jobs:
           node-version: "22"
 
       - name: Wrangler dry run
-        run: npx --yes wrangler@4 deploy --dry-run
+        run: npx --yes wrangler@4.169.1 deploy --dry-run
